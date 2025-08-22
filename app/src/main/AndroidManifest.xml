@@ -1,0 +1,50 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.aume.pagovoz">
+
+    <!--
+        🔹 Permiso especial: BIND_NOTIFICATION_LISTENER_SERVICE
+        - Permite a la app escuchar TODAS las notificaciones del sistema.
+        - Es obligatorio para interceptar las de Yape y extraer datos.
+        - Google Play exige explicar claramente su uso y mostrar un opt‑in
+          en la primera ejecución, antes de redirigir al ajuste de permisos.
+    -->
+    <uses-permission android:name="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+        tools:ignore="ProtectedPermissions" />
+
+    <!--
+        🔹 Permiso opcional: WRITE_EXTERNAL_STORAGE (solo si el CSV saldrá del sandbox interno)
+        - Necesario para guardar registros en almacenamiento externo (Android ≤ 9).
+        - En Android 10+ lo ideal es usar almacenamiento interno privado o Scoped Storage.
+    -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <application
+        android:allowBackup="true"
+        android:label="PagoVoz"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.PagoVoz">
+
+        <!-- Servicio para escuchar y procesar notificaciones -->
+        <service
+            android:name=".core.notification.PaymentNotificationListener"
+            android:label="PagoVoz Notification Service"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Pantalla principal -->
+        <activity android:name=".ui.main.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Pantalla de registros -->
+        <activity android:name=".ui.records.RecordsActivity" />
+
+    </application>
+</manifest>
